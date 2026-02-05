@@ -1,0 +1,28 @@
+from endee import Endee, Document
+from sentence_transformers import SentenceTransformer
+import os
+
+# Initialize Endee (in-memory)
+db = Endee()
+
+# Create/Get collection
+collection = db.get_collection("study_notes")
+
+# Load Sentence Transformer
+model = SentenceTransformer("all-MiniLM-L6-v2")
+
+DATA_FOLDER = "data"
+
+texts = []
+for file in os.listdir(DATA_FOLDER):
+    if file.endswith(".txt"):
+        with open(os.path.join(DATA_FOLDER, file), "r", encoding="utf-8") as f:
+            contents = f.read()
+            texts.append(contents)
+
+# Embed and store in Endee
+for i, text in enumerate(texts):
+    emb = model.encode(text).tolist()
+    collection.add(Document(id=str(i), vector=emb, metadata={"text": text}))
+
+print("✅ Notes stored in Endee!")
