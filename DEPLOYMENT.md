@@ -34,17 +34,17 @@
 ```powershell
 cd "c:\Users\Bhoomika\Documents\endee_lab\rag-chatbot-endee"
 
-# Add remote
-git remote add origin https://github.com/YOUR_USERNAME/rag-chatbot-endee.git
+# Remote already configured!
+git remote -v
 
-# Rename branch to main (recommended)
+# Rename branch to main (already done)
 git branch -M main
 
 # Push to GitHub
 git push -u origin main
 ```
 
-**Replace `YOUR_USERNAME` with your actual GitHub username!**
+**GitHub Repository:** https://github.com/bh2810/rag-chatbot-endee
 
 ---
 

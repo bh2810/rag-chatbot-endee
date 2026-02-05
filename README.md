@@ -95,7 +95,7 @@ This project demonstrates a practical implementation of **Retrieval-Augmented Ge
 
 ### Step 1: Clone the Repository
 ```bash
-git clone https://github.com/YOUR_USERNAME/rag-chatbot-endee.git
+git clone https://github.com/bh2810/rag-chatbot-endee.git
 cd rag-chatbot-endee
 ```
 
